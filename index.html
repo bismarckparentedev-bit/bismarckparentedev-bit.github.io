@@ -373,6 +373,9 @@
     const porHash = () => (location.hash.startsWith('#p-') ? abrir(location.hash.slice(3)) : fechar());
     window.addEventListener('popstate', porHash);
     porHash();
+    // Quem volta de uma demo chega em #projetos: a grade é montada por script, então rola até ela depois de montar.
+    const secao = /^#[a-z-]+$/.test(location.hash) && document.querySelector(location.hash);
+    if (secao) requestAnimationFrame(() => secao.scrollIntoView({ behavior: 'instant' }));
 
     // Contatos opcionais
     const links = document.querySelector('#links-contato');
