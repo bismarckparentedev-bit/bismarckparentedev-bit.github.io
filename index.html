@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bismarck Parente — Desenvolvedor Full Stack</title>
+  <meta name="description" content="Portfólio de Bismarck Parente: sistemas de gestão com painéis, front-end e ferramentas com IA.">
+  <meta property="og:title" content="Bismarck Parente — Desenvolvedor Full Stack">
+  <meta property="og:description" content="Sistemas de gestão com painéis, front-end e ferramentas com IA. Demos online.">
+  <meta property="og:image" content="https://bismarckparentedev-bit.github.io/img/estoque.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>BP</text></svg>">
+  <style>
+    :root {
+      color-scheme: light;
+      --fundo: #f6f7fb; --superficie: #ffffff; --borda: #e5e7ef; --texto: #14161f; --texto-2: #5b6072;
+      --marca: #4f46e5; --marca-2: #06b6d4; --raio: 18px;
+      --sombra: 0 1px 2px rgba(20, 22, 31, 0.04), 0 10px 30px rgba(20, 22, 31, 0.07);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    :root[data-tema="escuro"] {
+      color-scheme: dark;
+      --fundo: #0d0f16; --superficie: #151824; --borda: #262a3a; --texto: #eef0f6; --texto-2: #9aa0b4;
+      --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { background: var(--fundo); color: var(--texto); line-height: 1.6; }
+    a { color: inherit; }
+    .container { width: min(1140px, 92vw); margin: 0 auto; }
+
+    /* Topo */
+    .topo { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--fundo) 80%, transparent); border-bottom: 1px solid var(--borda); }
+    .topo .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; text-decoration: none; }
+    .logo span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--marca), var(--marca-2)); color: #fff; font-size: 0.85rem; }
+    .menu { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .menu a { text-decoration: none; color: var(--texto-2); }
+    .menu a:hover { color: var(--texto); }
+    .tema { border: 1px solid var(--borda); background: var(--superficie); border-radius: 10px; padding: 0.35rem 0.6rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 6rem 0 5rem; color: #fff; background: #0b1020; }
+    .hero::before { content: ""; position: absolute; inset: -40%; background:
+      radial-gradient(closest-side, rgba(79, 70, 229, 0.55), transparent 70%) 20% 30% / 50% 50% no-repeat,
+      radial-gradient(closest-side, rgba(6, 182, 212, 0.45), transparent 70%) 75% 60% / 45% 45% no-repeat;
+      animation: flutuar 18s ease-in-out infinite alternate; }
+    .hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, #000, transparent 90%); }
+    @keyframes flutuar { to { transform: translate(4%, -3%) rotate(6deg); } }
+    .hero .container { position: relative; z-index: 1; }
+    .selo-topo { display: inline-flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0.8rem; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font-size: 0.82rem; color: #c7d2fe; background: rgba(255,255,255,.06); }
+    .selo-topo i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.25); }
+    .hero h1 { margin: 1.25rem 0 1rem; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 620px; font-size: 1.1rem; color: #cbd5e1; }
+    .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+    .botao { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1.3rem; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; font: inherit; font-weight: 600; transition: transform .15s; }
+    .botao:hover { transform: translateY(-2px); }
+    .botao.primario { background: #fff; color: #0b1020; }
+    .botao.vidro { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: #fff; }
+    .numeros { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 3rem; }
+    .numeros b { display: block; font-size: 1.8rem; letter-spacing: -0.02em; }
+    .numeros span { color: #94a3b8; font-size: 0.88rem; }
+
+    /* Seções */
+    section.secao { padding: 5rem 0; }
+    .titulo-secao { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+    .titulo-secao h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -0.02em; }
+    .titulo-secao p { color: var(--texto-2); max-width: 560px; }
+    .sobrelinha { color: var(--marca); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filtros button { padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto-2); cursor: pointer; font: inherit; font-size: 0.88rem; }
+    .filtros button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+
+    .grade-projetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .projeto { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); box-shadow: var(--sombra); transition: transform .2s, box-shadow .2s, opacity .3s; }
+    .projeto:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,22,31,.12); }
+    .projeto.saindo { opacity: 0; transform: scale(.97); }
+    .capa { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--fundo); border-bottom: 1px solid var(--borda); cursor: pointer; }
+    .capa img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s; }
+    .projeto:hover .capa img { transform: scale(1.04); }
+    .capa .rotulo { position: absolute; top: 0.75rem; left: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(11,16,32,.75); color: #fff; font-size: 0.72rem; font-weight: 600; backdrop-filter: blur(4px); }
+    .capa.arte { display: grid; place-items: center; color: #fff; font-size: 3.2rem; }
+    .capa.arte small { display: block; font-size: 0.85rem; font-family: ui-monospace, Consolas, monospace; opacity: .85; margin-top: .5rem; text-align: center; }
+    .corpo { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 1.35rem 1.35rem; flex: 1; }
+    .corpo h3 { font-size: 1.15rem; }
+    .corpo p { color: var(--texto-2); font-size: 0.93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tags span { padding: 0.15rem 0.55rem; border-radius: 6px; background: color-mix(in srgb, var(--marca) 10%, transparent); color: var(--marca); font-size: 0.75rem; font-weight: 600; }
+    :root[data-tema="escuro"] .tags span { color: #a5b4fc; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
+    .acoes a, .acoes button { padding: 0.5rem 0.9rem; border-radius: 10px; font-size: 0.86rem; font-weight: 600; text-decoration: none; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); cursor: pointer; font-family: inherit; }
+    .acoes .principal { background: var(--marca); border-color: var(--marca); color: #fff; }
+
+    /* Sobre e stack */
+    .sobre { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+    .sobre p + p { margin-top: 1rem; }
+    .sobre p { color: var(--texto-2); font-size: 1.02rem; }
+    .lista-check { list-style: none; display: grid; gap: 0.75rem; }
+    .lista-check li { padding: 1rem 1.1rem; border-radius: 14px; background: var(--superficie); border: 1px solid var(--borda); }
+    .lista-check b { display: block; margin-bottom: 0.15rem; }
+    .lista-check span { color: var(--texto-2); font-size: 0.92rem; }
+    .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .stack div { padding: 1.25rem; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); }
+    .stack h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .stack ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .stack li { padding: 0.25rem 0.65rem; border-radius: 8px; background: var(--fundo); border: 1px solid var(--borda); font-size: 0.85rem; }
+
+    .contato { text-align: center; padding: 4rem 1.5rem; border-radius: 24px; color: #fff; background: linear-gradient(135deg, #312e81, #0e7490); }
+    .contato h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -0.02em; }
+    .contato p { color: #e0e7ff; margin: 0.75rem auto 1.75rem; max-width: 520px; }
+    .contato .cta { justify-content: center; }
+    footer { padding: 2.5rem 0; color: var(--texto-2); font-size: 0.85rem; text-align: center; }
+
+    /* Detalhes do projeto */
+    dialog { width: min(920px, 94vw); max-height: 92vh; margin: auto; padding: 0; border: 1px solid var(--borda); border-radius: 20px; background: var(--superficie); color: var(--texto); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(8, 10, 20, 0.6); backdrop-filter: blur(3px); }
+    .det-img { width: 100%; display: block; border-bottom: 1px solid var(--borda); }
+    .det-corpo { padding: 1.5rem 1.75rem 1.75rem; display: grid; gap: 1rem; }
+    .det-corpo h2 { font-size: 1.5rem; }
+    .det-corpo p { color: var(--texto-2); }
+    .det-corpo ul { padding-left: 1.2rem; color: var(--texto-2); display: grid; gap: 0.3rem; }
+    .fechar { position: sticky; top: 0.75rem; float: right; margin: 0.75rem 0.75rem -3rem 0; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(11,16,32,.75); color: #fff; font-size: 1.1rem; cursor: pointer; }
+    .miniaturas { display: flex; gap: 0.5rem; padding: 0.75rem 1.75rem 0; }
+    .miniaturas button { width: 120px; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; border: 2px solid var(--borda); padding: 0; cursor: pointer; background: none; }
+    .miniaturas button[aria-current="true"] { border-color: var(--marca); }
+    .miniaturas img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+    @media (max-width: 760px) {
+      .menu a:not(.tema) { display: none; }
+      .sobre { grid-template-columns: 1fr; }
+      .hero { padding: 4rem 0 3.5rem; }
+      .grade-projetos { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } * { transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <a href="#inicio" class="logo"><span>BP</span>Bismarck Parente</a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#stack">Tecnologias</a><a href="#contato">Contato</a>
+        <button type="button" class="tema" id="tema" aria-label="Alternar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container">
+      <span class="selo-topo"><i></i> Aberto a novos projetos</span>
+      <h1>Sistemas que viram <em>decisão</em>,<br>não só tela.</h1>
+      <p>Sou Bismarck Parente, desenvolvedor full stack em Manaus. Construo sistemas de gestão com painéis claros:
+        estoque, produção, viagens e vendas, do banco de dados à interface. Trabalho com React, NestJS e TypeScript.</p>
+      <div class="cta">
+        <a class="botao primario" href="#projetos">Ver projetos ↓</a>
+        <a class="botao vidro" href="https://github.com/bismarckparentedev-bit" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="numeros">
+        <div><b id="n-demos">6</b><span>demos para abrir agora</span></div>
+        <div><b>2</b><span>ferramentas com código aberto</span></div>
+        <div><b>0</b><span>instalação: roda no navegador</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="secao" id="projetos">
+      <div class="container">
+        <div class="titulo-secao">
+          <div>
+            <span class="sobrelinha">Portfólio</span>
+            <h2>Projetos</h2>
+            <p>Clique em um projeto para ver detalhes, ou abra a demonstração. Em cada demo há um botão “← Portfólio” para voltar aqui.</p>
+          </div>
+          <div class="filtros" role="group" aria-label="Filtrar projetos" id="filtros"></div>
+        </div>
+        <div class="grade-projetos" id="grade"></div>
+      </div>
+    </section>
+
+    <section class="secao" id="sobre" style="padding-top:1rem">
+      <div class="container sobre">
+        <div>
+          <span class="sobrelinha">Sobre</span>
+          <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-.02em;margin-bottom:1rem">Do problema ao painel</h2>
+          <p>Trabalho com sistemas de gestão para operações reais: venda de passagens e encomendas fluviais, controle de chamados,
+            simulação de processos produtivos e automação com IA. Gosto de entender a rotina de quem vai usar o sistema antes de escrever código.</p>
+          <p>Os projetos desta página são versões simplificadas, feitas para mostrar o tipo de solução que entrego.
+            Os sistemas completos que desenvolvo para clientes ficam em repositórios privados.</p>
+        </div>
+        <ul class="lista-check">
+          <li><b>📊 Painéis que respondem perguntas</b><span>Indicadores com comparação ao período anterior, gráficos legíveis e dados em tabela.</span></li>
+          <li><b>📱 Responsivo de verdade</b><span>Funciona no celular do gerente e no monitor do escritório.</span></li>
+          <li><b>🧩 Do banco à interface</b><span>APIs em NestJS + Prisma, front em React, deploy e integração com serviços externos.</span></li>
+          <li><b>🤖 IA onde faz sentido</b><span>Ferramentas com MCP e modelos de linguagem para automatizar trabalho repetitivo.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao" id="stack" style="padding-top:1rem">
+      <div class="container">
+        <div class="titulo-secao"><div><span class="sobrelinha">Tecnologias</span><h2>O que uso no dia a dia</h2></div></div>
+        <div class="stack">
+          <div><h3>Front-end</h3><ul><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Vite</li><li>HTML e CSS</li><li>Capacitor</li></ul></div>
+          <div><h3>Back-end</h3><ul><li>NestJS</li><li>Node.js</li><li>Prisma</li><li>Python</li><li>FastAPI</li></ul></div>
+          <div><h3>Ferramentas</h3><ul><li>Git</li><li>Electron</li><li>MCP</li><li>Unity (C#)</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="contato" style="padding-top:1rem">
+      <div class="container">
+        <div class="contato">
+          <h2>Vamos conversar sobre o seu sistema?</h2>
+          <p>Se a sua empresa controla estoque, produção, viagens ou vendas em planilhas, dá para fazer melhor.</p>
+          <div class="cta" id="links-contato">
+            <a class="botao primario" href="https://github.com/bismarckparentedev-bit" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Feito com HTML, CSS e JavaScript · Publicado no GitHub Pages</footer>
+
+  <dialog id="detalhes" aria-labelledby="det-titulo">
+    <button type="button" class="fechar" aria-label="Fechar">✕</button>
+    <img class="det-img" alt="">
+    <div class="miniaturas" hidden></div>
+    <div class="det-corpo">
+      <div class="tags"></div>
+      <h2 id="det-titulo"></h2>
+      <p class="det-desc"></p>
+      <ul class="det-lista"></ul>
+      <div class="acoes"></div>
+    </div>
+  </dialog>
+
+  <script>
+    // Contatos opcionais: preencha para aparecerem na seção de contato.
+    const CONTATO = { linkedin: '', email: '' };
+
+    const USUARIO = 'bismarckparentedev-bit';
+    const demo = (repo, pagina = '') => `https://${USUARIO}.github.io/${repo}/${pagina}`;
+    const codigo = (repo) => `https://github.com/${USUARIO}/${repo}`;
+
+    const PROJETOS = [
+      {
+        id: 'estoque', titulo: 'Controle de Estoque', categoria: 'gestao', repo: 'controle-de-estoque',
+        imgs: ['img/estoque.png'], tags: ['JavaScript', 'Dashboard', 'CRUD', 'CSV'],
+        resumo: 'Cadastro de produtos, entradas e saídas, alertas de estoque mínimo e painel com valor em estoque e consumo.',
+        itens: ['Painel com valor em estoque, itens críticos e cobertura em dias', 'Entradas e saídas com validação de saldo', 'Busca e filtros por categoria e situação', 'Exportação para CSV (abre no Excel)'],
+      },
+      {
+        id: 'producao', titulo: 'Ordens de Produção', categoria: 'gestao', repo: 'ordens-de-producao',
+        imgs: ['img/producao.png'], tags: ['JavaScript', 'Kanban', 'Drag and drop', 'Dashboard'],
+        resumo: 'Quadro kanban de ordens de produção com apontamento de peças boas e refugo, prazos e painel da fábrica.',
+        itens: ['Quadro com arrastar e soltar entre etapas', 'Apontamento de produção e refugo por OP', 'Indicadores: OPs atrasadas, entregas no prazo, taxa de refugo', 'Carga de trabalho por linha de produção'],
+      },
+      {
+        id: 'viagens', titulo: 'Viagens Fluviais', categoria: 'gestao', repo: 'viagens-fluviais',
+        imgs: ['img/viagens.png'], tags: ['JavaScript', 'Dashboard', 'Logística'],
+        resumo: 'Cadastro de viagens de barco e de encomendas, com ocupação das saídas e receita de passagens e fretes.',
+        itens: ['Cadastro de viagens e encomendas', 'Ocupação de cada saída e venda de passagens', 'Rastreio simples da encomenda: recebida, embarcada, entregue', 'Painel com receita semanal, destinos e peso embarcado'],
+      },
+      {
+        id: 'cafeteria', titulo: 'Cafeteria: site + painel do gerente', categoria: 'front', repo: 'cafeteria-landing-page',
+        imgs: ['img/cafe-site.png', 'img/cafe-painel.png'], tags: ['HTML', 'CSS', 'Responsivo', 'Dashboard'],
+        resumo: 'Landing page responsiva com reserva de mesa. As reservas aparecem no painel do gerente, junto com vendas e metas.',
+        itens: ['Site responsivo com menu para celular', 'Formulário de reserva com validação', 'Painel do gerente: faturamento, ticket médio, mais vendidos, meta do mês', 'Confirmação e cancelamento de reservas'],
+        demoLinks: [['Abrir site', ''], ['Abrir painel', 'painel.html']],
+      },
+      {
+        id: 'tarefas', titulo: 'Lista de Tarefas', categoria: 'front', repo: 'lista-de-tarefas',
+        imgs: ['img/tarefas.png'], tags: ['JavaScript', 'localStorage', 'Dashboard'],
+        resumo: 'Tarefas com categorias, prioridades e prazos, edição com dois cliques e um painel de produtividade.',
+        itens: ['Filtros: pendentes, para hoje, atrasadas, concluídas', 'Edição inline e exclusão', 'Painel com tarefas criadas x concluídas e próximos prazos', 'Tudo salvo no navegador'],
+      },
+      {
+        id: 'clima', titulo: 'Clima Agora', categoria: 'front', repo: 'clima-agora',
+        imgs: ['img/clima.png'], tags: ['API REST', 'fetch', 'async/await', 'Dashboard'],
+        resumo: 'Painel de clima de qualquer cidade com dados reais da API Open-Meteo: próximas 24 horas, chuva, UV e 7 dias.',
+        itens: ['Duas APIs encadeadas (geocodificação e previsão)', 'Estados de carregamento e de erro', 'Gráficos de temperatura e chance de chuva', 'Cidades pesquisadas recentemente'],
+      },
+      {
+        id: 'process-mapper', titulo: 'Process Mapper', categoria: 'ferramentas', repo: 'process-mapper-drawio',
+        arte: ['🧭', 'Electron · draw.io · MCP', 'linear-gradient(135deg,#7c3aed,#2563eb)'], tags: ['Electron', 'draw.io', 'MCP', 'IA'],
+        resumo: 'Editor de diagramas para desktop com o draw.io embutido, chat com IA e servidor MCP para agentes desenharem fluxos, BPMN e UML.',
+        itens: ['draw.io embutido em um app Electron', 'Chat com Claude ou OpenAI para gerar e editar diagramas', 'Servidor MCP local com ferramentas de desenho', 'Construtores de BPMN, casos de uso, classes e mapa de histórias'],
+      },
+      {
+        id: 'clickup-proxy', titulo: 'ClickUp Proxy Seguro', categoria: 'ferramentas', repo: 'clickup-proxy-seguro',
+        arte: ['🔐', 'Python · FastAPI', 'linear-gradient(135deg,#0f766e,#1e293b)'], tags: ['Python', 'FastAPI', 'Segurança', 'IA'],
+        resumo: 'Proxy que deixa um agente de IA usar o ClickUp sem nunca ver o token real: só as operações liberadas passam.',
+        itens: ['Token do ClickUp fica só no servidor', 'Lista fechada de operações, com validação de entrada', 'Status permitidos e limites de tamanho configuráveis', 'Documentação automática (OpenAPI)'],
+      },
+    ];
+    const CATEGORIAS = [['todos', 'Todos'], ['gestao', 'Sistemas de gestão'], ['front', 'Front-end'], ['ferramentas', 'Ferramentas e IA']];
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function capa(p) {
+      if (p.arte) return `<div class="capa arte" data-abrir="${p.id}" style="background:${p.arte[2]}"><div>${p.arte[0]}<small>${esc(p.arte[1])}</small></div><span class="rotulo">Código aberto</span></div>`;
+      return `<div class="capa" data-abrir="${p.id}"><img src="${p.imgs[0]}" alt="Tela do projeto ${esc(p.titulo)}" loading="lazy"><span class="rotulo">Demo online</span></div>`;
+    }
+    function botoes(p) {
+      const demos = p.arte ? [] : (p.demoLinks || [['Abrir demo', '']]).map(([t, pg], i) => `<a class="${i ? '' : 'principal'}" href="${demo(p.repo, pg)}">${t} →</a>`);
+      return [...demos, `<a href="${codigo(p.repo)}" target="_blank" rel="noopener">Código ↗</a>`].join('');
+    }
+
+    const grade = document.querySelector('#grade');
+    grade.innerHTML = PROJETOS.map((p) => `
+      <article class="projeto" data-categoria="${p.categoria}">
+        ${capa(p)}
+        <div class="corpo">
+          <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+          <h3>${esc(p.titulo)}</h3>
+          <p>${esc(p.resumo)}</p>
+          <div class="acoes">${botoes(p)}<button type="button" data-abrir="${p.id}">Detalhes</button></div>
+        </div>
+      </article>`).join('');
+    document.querySelector('#n-demos').textContent = PROJETOS.filter((p) => !p.arte).length;
+
+    // Filtros com transição suave
+    const filtros = document.querySelector('#filtros');
+    filtros.innerHTML = CATEGORIAS.map(([id, nome], i) => `<button type="button" data-cat="${id}" aria-pressed="${i === 0}">${nome}</button>`).join('');
+    filtros.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      filtros.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      grade.querySelectorAll('.projeto').forEach((card) => {
+        const mostrar = b.dataset.cat === 'todos' || card.dataset.categoria === b.dataset.cat;
+        if (mostrar) { card.hidden = false; requestAnimationFrame(() => card.classList.remove('saindo')); }
+        else { card.classList.add('saindo'); setTimeout(() => { if (card.classList.contains('saindo')) card.hidden = true; }, 250); }
+      });
+    });
+
+    // Detalhes em janela, com endereço próprio (#p-estoque) para compartilhar e voltar
+    const dialogo = document.querySelector('#detalhes');
+    function abrir(id) {
+      const p = PROJETOS.find((x) => x.id === id);
+      if (!p) return;
+      const img = dialogo.querySelector('.det-img');
+      img.hidden = !!p.arte;
+      if (!p.arte) { img.src = p.imgs[0]; img.alt = 'Tela do projeto ' + p.titulo; }
+      const mini = dialogo.querySelector('.miniaturas');
+      mini.hidden = !p.imgs || p.imgs.length < 2;
+      mini.innerHTML = (p.imgs || []).map((s, i) => `<button type="button" aria-current="${i === 0}" aria-label="Imagem ${i + 1}"><img src="${s}" alt=""></button>`).join('');
+      mini.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+        img.src = p.imgs[i];
+        mini.querySelectorAll('button').forEach((x) => x.setAttribute('aria-current', x === b));
+      }));
+      dialogo.querySelector('.tags').innerHTML = p.tags.map((t) => `<span>${esc(t)}</span>`).join('');
+      dialogo.querySelector('#det-titulo').textContent = p.titulo;
+      dialogo.querySelector('.det-desc').textContent = p.resumo;
+      dialogo.querySelector('.det-lista').innerHTML = p.itens.map((i) => `<li>${esc(i)}</li>`).join('');
+      dialogo.querySelector('.acoes').innerHTML = botoes(p);
+      if (location.hash !== '#p-' + id) history.pushState(null, '', '#p-' + id);
+      if (!dialogo.open) dialogo.showModal();
+      dialogo.scrollTop = 0;
+    }
+    function fechar() {
+      if (dialogo.open) dialogo.close();
+    }
+    dialogo.addEventListener('close', () => { if (location.hash.startsWith('#p-')) history.pushState(null, '', '#projetos'); });
+    dialogo.querySelector('.fechar').addEventListener('click', fechar);
+    dialogo.addEventListener('click', (e) => { if (e.target === dialogo) fechar(); });
+    document.addEventListener('click', (e) => {
+      const alvo = e.target.closest('[data-abrir]');
+      if (alvo && !dialogo.contains(alvo)) abrir(alvo.dataset.abrir);
+    });
+    const porHash = () => (location.hash.startsWith('#p-') ? abrir(location.hash.slice(3)) : fechar());
+    window.addEventListener('popstate', porHash);
+    porHash();
+
+    // Contatos opcionais
+    const links = document.querySelector('#links-contato');
+    if (CONTATO.linkedin) links.insertAdjacentHTML('afterbegin', `<a class="botao primario" href="${CONTATO.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>`);
+    if (CONTATO.email) links.insertAdjacentHTML('afterbegin', `<a class="botao vidro" href="mailto:${CONTATO.email}">${CONTATO.email}</a>`);
+
+    // Tema (o mesmo das demos)
+    const raiz = document.documentElement, bTema = document.querySelector('#tema');
+    const aplicar = (t) => { raiz.dataset.tema = t; bTema.textContent = t === 'escuro' ? '☀️' : '🌙'; };
+    aplicar(localStorage.getItem('portfolio-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'));
+    bTema.addEventListener('click', () => { const t = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro'; localStorage.setItem('portfolio-tema', t); aplicar(t); });
+  </script>
+</body>
+</html>
